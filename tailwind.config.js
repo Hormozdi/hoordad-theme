@@ -1,15 +1,10 @@
 /** Tailwind CSS build configuration. */
 module.exports = {
-	content: [
-		'./*.php',
-		'./inc/**/*.php',
-		'./assets/js/**/*.js',
-	],
+	content: ['./*.php', './inc/**/*.php', './assets/js/**/*.js'],
+	corePlugins: { preflight: false },
 	theme: {
 		extend: {
-			fontFamily: {
-				sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
-			},
+			fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'] },
 			colors: {
 				hoordad: {
 					ink: '#172b3a',
