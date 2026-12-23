@@ -4,32 +4,24 @@
  *
  * @package Hoordad
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'HOORDAD_THEME_VERSION', '1.0.0' );
 define( 'HOORDAD_THEME_DIR', get_stylesheet_directory() );
 define( 'HOORDAD_THEME_URI', get_stylesheet_directory_uri() );
 
+require_once HOORDAD_THEME_DIR . '/inc/github-updater.php';
+
 function hoordad_theme_setup() {
 	load_child_theme_textdomain( 'hoordad', HOORDAD_THEME_DIR . '/languages' );
-
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array(
-		'height'      => 64,
-		'width'       => 220,
-		'flex-height' => true,
-		'flex-width'  => true,
-	) );
+	add_theme_support( 'custom-logo', array( 'height' => 64, 'width' => 220, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/css/theme.css' );
-
 	register_nav_menus( array(
 		'primary' => __( 'منوی اصلی', 'hoordad' ),
 		'footer'  => __( 'منوی فوتر', 'hoordad' ),
@@ -40,76 +32,87 @@ add_action( 'after_setup_theme', 'hoordad_theme_setup', 20 );
 function hoordad_enqueue_assets() {
 	$css_path = HOORDAD_THEME_DIR . '/assets/css/theme.css';
 	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : HOORDAD_THEME_VERSION;
-
 	wp_enqueue_style( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/css/theme.css', array(), $css_ver );
-	wp_enqueue_script( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/js/theme.js', array(), HOORDAD_THEME_VERSION, true );
 
-	if ( is_rtl() ) {
-		wp_style_add_data( 'hoordad-theme', 'rtl', 'replace' );
+	$tailwind_path = HOORDAD_THEME_DIR . '/assets/css/tailwind-utilities.css';
+	if ( file_exists( $tailwind_path ) ) {
+		wp_enqueue_style( 'hoordad-tailwind-utilities', HOORDAD_THEME_URI . '/assets/css/tailwind-utilities.css', array( 'hoordad-theme' ), (string) filemtime( $tailwind_path ) );
 	}
+	wp_enqueue_script( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/js/theme.js', array(), HOORDAD_THEME_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'hoordad_enqueue_assets', 30 );
 
-/**
- * Register editable content collections used by the homepage.
- */
+/** Register editable content collections used by the homepage. */
 function hoordad_register_content_types() {
 	$types = array(
-		'hoordad_service' => array( 'خدمات', 'خدمت', 'dashicons-screenoptions', true ),
-		'hoordad_course'  => array( 'دوره‌های آموزشی', 'دوره آموزشی', 'dashicons-welcome-learn-more', true ),
-		'hoordad_project' => array( 'پروژه‌ها', 'پروژه', 'dashicons-portfolio', true ),
-		'hoordad_person'  => array( 'مدرسان و متخصصان', 'متخصص', 'dashicons-groups', true ),
+		'hoordad_service' => array( 'خدمات', 'خدمت', 'dashicons-screenoptions' ),
+		'hoordad_course'  => array( 'دوره‌های آموزشی', 'دوره آموزشی', 'dashicons-welcome-learn-more' ),
+		'hoordad_project' => array( 'پروژه‌ها', 'پروژه', 'dashicons-portfolio' ),
+		'hoordad_person'  => array( 'مدرسان و متخصصان', 'متخصص', 'dashicons-groups' ),
 	);
-
 	foreach ( $types as $type => $data ) {
 		register_post_type( $type, array(
 			'labels' => array(
-				'name'          => $data[0],
+				'name' => $data[0],
 				'singular_name' => $data[1],
-				'add_new_item'  => 'افزودن ' . $data[1],
-				'edit_item'     => 'ویرایش ' . $data[1],
-				'menu_name'     => $data[0],
+				'add_new_item' => 'افزودن ' . $data[1],
+				'edit_item' => 'ویرایش ' . $data[1],
+				'menu_name' => $data[0],
 			),
-			'public'       => true,
-			'has_archive'  => true,
-			'menu_icon'    => $data[2],
+			'public' => true,
+			'has_archive' => true,
+			'menu_icon' => $data[2],
 			'show_in_rest' => true,
-			'rewrite'      => array( 'slug' => $type ),
-			'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
+			'rewrite' => array( 'slug' => $type ),
+			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
 		) );
 	}
 }
 add_action( 'init', 'hoordad_register_content_types' );
 
-/**
- * Add a small admin note explaining the intended Elementor workflow.
- */
-function hoordad_admin_notice() {
-	if ( ! current_user_can( 'edit_theme_options' ) || ! isset( $_GET['activated'] ) ) {
-		return;
+/** Homepage text controls. */
+function hoordad_customize_register( $wp_customize ) {
+	$wp_customize->add_section( 'hoordad_homepage', array(
+		'title' => 'محتوای صفحه اصلی هورداد',
+		'priority' => 35,
+	) );
+	$fields = array(
+		'hoordad_hero_title' => array( 'عنوان اصلی', 'text', 'آموزش و راهکارهای تخصصی برای صنعت' ),
+		'hoordad_hero_text' => array( 'متن معرفی اصلی', 'textarea', 'از اتوماسیون صنعتی تا نگهداری و تعمیرات؛ دانش و تجربه را به راهکارهای کاربردی برای رشد و بهره‌وری تبدیل می‌کنیم.' ),
+		'hoordad_hero_link' => array( 'لینک دکمه اصلی', 'url', home_url( '/services/' ) ),
+		'hoordad_intro_text' => array( 'متن معرفی مجموعه', 'textarea', 'هورداد با تمرکز بر آموزش‌های تخصصی صنعتی، اتوماسیون، هیدرولیک، پنوماتیک و مدیریت نگهداری و تعمیرات، به توسعه مهارت نیروی انسانی و بهبود عملکرد سازمان‌ها کمک می‌کند.' ),
+	);
+	foreach ( $fields as $id => $field ) {
+		$wp_customize->add_setting( $id, array( 'default' => $field[2], 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'refresh' ) );
+		if ( 'textarea' === $field[1] ) {
+			$wp_customize->get_setting( $id )->sanitize_callback = 'sanitize_textarea_field';
+		} elseif ( 'url' === $field[1] ) {
+			$wp_customize->get_setting( $id )->sanitize_callback = 'esc_url_raw';
+		}
+		$wp_customize->add_control( $id, array(
+			'label' => $field[0],
+			'section' => 'hoordad_homepage',
+			'type' => $field[1],
+		) );
 	}
-	echo '<div class="notice notice-info is-dismissible"><p>پوسته هورداد فعال شد. برای ساخت صفحه اصلی با المنتور، یک برگه بسازید و آن را از مسیر تنظیمات ← خواندن به‌عنوان صفحه نخست انتخاب کنید. اگر برگه محتوای المنتور داشته باشد، همان محتوا نمایش داده می‌شود.</p></div>';
+}
+add_action( 'customize_register', 'hoordad_customize_register' );
+
+function hoordad_admin_notice() {
+	if ( ! current_user_can( 'edit_theme_options' ) || ! isset( $_GET['activated'] ) ) { return; }
+	echo '<div class="notice notice-info is-dismissible"><p>پوسته هورداد فعال شد. برای استفاده از طراحی آماده، صفحه اصلی را خالی بگذارید. برای طراحی با المنتور، محتوای همان برگه را با المنتور بسازید؛ هدر و فوتر پوسته با Theme Builder المنتور نیز سازگار هستند.</p></div>';
 }
 add_action( 'admin_notices', 'hoordad_admin_notice' );
 
-/**
- * Add theme-specific body class without interfering with parent theme.
- */
 function hoordad_body_classes( $classes ) {
 	$classes[] = 'hoordad-site';
-	if ( is_front_page() ) {
-		$classes[] = 'hoordad-front-page';
-	}
+	if ( is_front_page() ) { $classes[] = 'hoordad-front-page'; }
 	return $classes;
 }
 add_filter( 'body_class', 'hoordad_body_classes' );
 
-/**
- * Safe excerpt helper for templates.
- */
 function hoordad_excerpt( $post_id, $length = 22 ) {
-	$text = get_the_excerpt( $post_id );
-	$text = wp_strip_all_tags( $text );
+	$text = wp_strip_all_tags( get_the_excerpt( $post_id ) );
 	$words = preg_split( '/\s+/', $text );
 	if ( count( $words ) > $length ) {
 		$text = implode( ' ', array_slice( $words, 0, $length ) ) . '…';
