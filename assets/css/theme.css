@@ -166,6 +166,21 @@ button[type=submit],input[type=submit]{border:0;background:var(--blue);color:#ff
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 
+/* Desktop footer spans the full viewport width; content uses fluid side gutters. */
+@media(min-width:981px){
+ .site-footer{width:100%;max-width:none}
+ .site-footer>.footer-grid,
+ .site-footer>.footer-bottom>.container{
+  width:100%;
+  max-width:none;
+  padding-inline:clamp(32px,5.5vw,100px);
+ }
+ .site-footer>.footer-grid{
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:clamp(45px,7vw,120px);
+ }
+}
+ 
 /* Hoordad static homepage — mobile-first editorial layout */
 .hoordad-home{overflow:hidden}
 .hoordad-home .container{width:min(1160px,calc(100% - 40px))}
