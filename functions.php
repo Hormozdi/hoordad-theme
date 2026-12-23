@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'HOORDAD_THEME_VERSION', '1.0.0' );
+define( 'HOORDAD_THEME_VERSION', '2.0.0' );
 define( 'HOORDAD_THEME_DIR', get_stylesheet_directory() );
 define( 'HOORDAD_THEME_URI', get_stylesheet_directory_uri() );
 
@@ -29,12 +29,40 @@ function hoordad_theme_setup() {
 }
 add_action( 'after_setup_theme', 'hoordad_theme_setup', 20 );
 
+
+/**
+ * Consistent fallback menus when no WordPress menu is assigned.
+ * Keep the same CSS classes as registered menus so desktop and mobile
+ * navigation remain styled and functional.
+ */
+function hoordad_primary_menu_fallback() {
+	wp_page_menu( array(
+		'menu_class'  => 'primary-menu',
+		'container'   => false,
+		'echo'        => true,
+		'depth'       => 2,
+		'show_home'   => false,
+	) );
+}
+
+function hoordad_footer_menu_fallback() {
+	wp_page_menu( array(
+		'menu_class'  => 'footer-menu',
+		'container'   => false,
+		'echo'        => true,
+		'depth'       => 1,
+		'show_home'   => false,
+	) );
+}
+
 function hoordad_enqueue_assets() {
 	$css_path = HOORDAD_THEME_DIR . '/assets/css/theme.css';
 	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : HOORDAD_THEME_VERSION;
 	wp_enqueue_style( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/css/theme.css', array(), $css_ver );
 
-	wp_enqueue_script( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/js/theme.js', array(), HOORDAD_THEME_VERSION, true );
+	$js_path = HOORDAD_THEME_DIR . '/assets/js/theme.js';
+	$js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : HOORDAD_THEME_VERSION;
+	wp_enqueue_script( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/js/theme.js', array(), $js_ver, true );
 }
 add_action( 'wp_enqueue_scripts', 'hoordad_enqueue_assets', 30 );
 
