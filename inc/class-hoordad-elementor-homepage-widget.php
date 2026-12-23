@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-class Hoordad_Elementor_Homepage_Widget extends \\Elementor\\Widget_Base {
+class Hoordad_Elementor_Homepage_Widget extends \Elementor\Widget_Base {
 	public function get_name() {
 		return 'hoordad_homepage';
 	}
