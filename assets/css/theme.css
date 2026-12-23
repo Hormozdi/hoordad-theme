@@ -338,3 +338,19 @@ button[type=submit],input[type=submit]{border:0;background:var(--blue);color:#ff
  .hh-contact-actions>a:last-child{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.hoordad-home *{scroll-behavior:auto;transition:none!important}}
+
+/* Override Hello Elementor's 1140px desktop width constraint for the footer. */
+@media (min-width:1200px){
+ body .site-footer:not(.dynamic-footer),
+ body .site-footer .footer-inner,
+ body .site-footer>.footer-grid,
+ body .site-footer>.footer-bottom>.container{
+  width:100%;
+  max-width:none;
+ }
+ body .site-footer:not(.dynamic-footer){
+  width:100vw;
+  max-width:100vw;
+  margin-inline:calc(50% - 50vw);
+ }
+}
