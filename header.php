@@ -34,7 +34,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 			<span></span><span></span><span></span><b class="screen-reader-text">باز کردن منو</b>
 		</button>
 		<nav id="primary-navigation" class="primary-navigation" aria-label="منوی اصلی">
-			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'primary-menu', 'fallback_cb' => 'wp_page_menu', 'depth' => 2 ) ); ?>
+			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'primary-menu', 'fallback_cb' => 'hoordad_primary_menu_fallback', 'depth' => 2 ) ); ?>
 			<a class="header-cta" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">درخواست مشاوره <span aria-hidden="true">←</span></a>
 		</nav>
 	</div>
