@@ -9,7 +9,7 @@ get_header();
 
 $hoordad_elementor_page = false;
 if ( did_action( 'elementor/loaded' ) && class_exists( '\\Elementor\\Plugin' ) ) {
-	$document = \\Elementor\\Plugin::$instance->documents->get( get_the_ID() );
+	$document = \Elementor\Plugin::$instance->documents->get( get_the_ID() );
 	$hoordad_elementor_page = $document && $document->is_built_with_elementor();
 }
 
