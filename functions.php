@@ -41,10 +41,10 @@ add_action( 'wp_enqueue_scripts', 'hoordad_enqueue_assets', 30 );
 /** Register editable content collections used by the homepage. */
 function hoordad_register_content_types() {
 	$types = array(
-		'hoordad_service' => array( 'خدمات', 'خدمت', 'dashicons-screenoptions' ),
-		'hoordad_course'  => array( 'دوره‌های آموزشی', 'دوره آموزشی', 'dashicons-welcome-learn-more' ),
-		'hoordad_project' => array( 'پروژه‌ها', 'پروژه', 'dashicons-portfolio' ),
-		'hoordad_person'  => array( 'مدرسان و متخصصان', 'متخصص', 'dashicons-groups' ),
+		'hoordad_service' => array( 'خدمات', 'خدمت', 'dashicons-screenoptions', 'services' ),
+		'hoordad_course'  => array( 'دوره‌های آموزشی', 'دوره آموزشی', 'dashicons-welcome-learn-more', 'courses' ),
+		'hoordad_project' => array( 'پروژه‌ها', 'پروژه', 'dashicons-portfolio', 'projects' ),
+		'hoordad_person'  => array( 'مدرسان و متخصصان', 'متخصص', 'dashicons-groups', 'instructors' ),
 	);
 	foreach ( $types as $type => $data ) {
 		register_post_type( $type, array(
@@ -59,7 +59,7 @@ function hoordad_register_content_types() {
 			'has_archive' => true,
 			'menu_icon' => $data[2],
 			'show_in_rest' => true,
-			'rewrite' => array( 'slug' => $type ),
+			'rewrite' => array( 'slug' => $data[3] ),
 			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
 		) );
 	}
