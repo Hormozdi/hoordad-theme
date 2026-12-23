@@ -34,10 +34,6 @@ function hoordad_enqueue_assets() {
 	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : HOORDAD_THEME_VERSION;
 	wp_enqueue_style( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/css/theme.css', array(), $css_ver );
 
-	$tailwind_path = HOORDAD_THEME_DIR . '/assets/css/tailwind-utilities.css';
-	if ( file_exists( $tailwind_path ) ) {
-		wp_enqueue_style( 'hoordad-tailwind-utilities', HOORDAD_THEME_URI . '/assets/css/tailwind-utilities.css', array( 'hoordad-theme' ), (string) filemtime( $tailwind_path ) );
-	}
 	wp_enqueue_script( 'hoordad-theme', HOORDAD_THEME_URI . '/assets/js/theme.js', array(), HOORDAD_THEME_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'hoordad_enqueue_assets', 30 );
