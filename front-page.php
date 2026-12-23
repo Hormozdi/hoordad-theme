@@ -1,105 +1,94 @@
 <?php
 /**
- * Homepage: Elementor content takes precedence when the page is built with Elementor.
+ * Static, mobile-first homepage for Hoordad.
  *
  * @package Hoordad
  */
 get_header();
 ?>
-<main id="main-content">
-<?php
-while ( have_posts() ) :
-	the_post();
-	$elementor_data = get_post_meta( get_the_ID(), '_elementor_data', true );
-	$has_elementor  = ! empty( $elementor_data ) && '[]' !== $elementor_data;
-	if ( $has_elementor || trim( (string) get_the_content() ) ) :
-	?>
-		<div class="elementor-page-content"><?php the_content(); ?></div>
-	<?php else : ?>
-		<section class="hero-section">
-			<div class="hero-pattern" aria-hidden="true"></div>
-			<div class="container hero-layout">
-				<div class="hero-copy">
-					<span class="eyebrow"><i></i> همراه مسیر رشد و توسعه</span>
-					<h1><?php echo esc_html( get_theme_mod( 'hoordad_hero_title', 'آموزش و راهکارهای تخصصی برای صنعت' ) ); ?></h1>
-					<p><?php echo esc_html( get_theme_mod( 'hoordad_hero_text', 'از اتوماسیون صنعتی تا نگهداری و تعمیرات؛ دانش و تجربه را به راهکارهای کاربردی برای رشد و بهره‌وری تبدیل می‌کنیم.' ) ); ?></p>
-					<div class="hero-actions">
-						<a class="button button-primary" href="<?php echo esc_url( get_theme_mod( 'hoordad_hero_link', home_url( '/services/' ) ) ); ?>">آشنایی با خدمات <span aria-hidden="true">←</span></a>
-						<a class="text-link" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">درباره هورداد</a>
-					</div>
+<main id="main-content" class="hoordad-home">
+	<section class="hh-hero">
+		<div class="hh-hero-image" role="img" aria-label="مهندسان در حال بررسی تجهیزات و فرایندهای صنعتی"></div>
+		<div class="hh-hero-shade"></div>
+		<div class="container hh-hero-inner">
+			<div class="hh-hero-copy">
+				<span class="hh-kicker"><i></i> آموزش، مهندسی و مشاوره صنعتی</span>
+				<h1>دانش تخصصی؛<br><em>راهکار عملی برای صنعت</em></h1>
+				<p>هورداد با بیش از ۱۶ سال تجربه، در کنار سازمان‌ها و صنایع است؛ از آموزش نیروی انسانی و توسعه مهارت‌های فنی تا مشاوره مهندسی، نگهداری و تعمیرات و اجرای راهکارهای صنعتی.</p>
+				<div class="hh-hero-actions">
+					<a class="hh-button hh-button-primary" href="#services">آشنایی با خدمات <span>←</span></a>
+					<a class="hh-button hh-button-ghost" href="tel:02188531259">تماس با هورداد</a>
 				</div>
-				<div class="hero-visual" aria-hidden="true">
-					<div class="visual-card visual-card-main"><span class="visual-kicker">HOORDAD</span><strong>رشد پایدار<br>با تصمیم‌های آگاهانه</strong><div class="visual-line"></div><small>دانش · تخصص · تجربه</small></div>
-					<div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-					<div class="visual-stat"><b>01</b><span>نگاه راهبردی<br>به آینده</span></div>
-				</div>
+				<div class="hh-hero-proof"><span class="hh-proof-mark">۱۶+</span><span>سال تجربه در آموزش و خدمات تخصصی سازمان‌ها و صنایع</span></div>
 			</div>
-			<div class="container hero-foot"><span>راهکارهای حرفه‌ای برای سازمان‌ها و کسب‌وکارها</span><span class="scroll-cue">کشف بیشتر <b>↓</b></span></div>
-		</section>
+			<div class="hh-hero-caption"><span>HOORDAD</span><b>توانمندسازی نیروی انسانی<br>و بهبود عملکرد صنعتی</b></div>
+		</div>
+		<a class="hh-scroll" href="#about" aria-label="رفتن به بخش معرفی">↓</a>
+	</section>
 
-		<section class="intro-section section-space">
-			<div class="container intro-grid">
-				<div><span class="eyebrow">درباره مجموعه</span><h2>دانش فنی برای<br><em>عملکردی مطمئن‌تر.</em></h2></div>
-				<div class="intro-copy"><p><?php echo esc_html( get_theme_mod( 'hoordad_intro_text', 'هورداد با تمرکز بر آموزش‌های تخصصی صنعتی، اتوماسیون، هیدرولیک، پنوماتیک و مدیریت نگهداری و تعمیرات، به توسعه مهارت نیروی انسانی و بهبود عملکرد سازمان‌ها کمک می‌کند.' ) ); ?></p><a class="underlined-link" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">بیشتر درباره ما <span aria-hidden="true">←</span></a></div>
+	<section class="hh-intro" id="about">
+		<div class="container hh-intro-grid">
+			<div class="hh-section-label"><span>درباره هورداد</span><b>01</b></div>
+			<div class="hh-intro-content">
+				<h2>از یادگیری تا اجرا،<br><em>همراهِ توسعه صنعت</em></h2>
+				<p>ما باور داریم توسعه پایدار صنعت از ترکیب دانش به‌روز، مهارت عملی و تصمیم‌گیری مهندسی آغاز می‌شود. هورداد با تکیه بر تجربه آموزشی و تخصص فنی، خدمات خود را متناسب با نیاز واقعی سازمان‌ها طراحی و اجرا می‌کند.</p>
+				<div class="hh-inline-facts"><span><b>۱۶ سال</b> سابقه فعالیت</span><span><b>سازمانی</b> و صنعتی</span><span><b>کاربردی</b> و مسئله‌محور</span></div>
 			</div>
-		</section>
+			<div class="hh-intro-photo"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=85" alt="کارشناس فنی در محیط صنعتی" loading="lazy"><span>تخصصی برای نیازهای واقعی صنعت</span></div>
+		</div>
+	</section>
 
-		<section class="services-section section-space">
-			<div class="container">
-				<div class="section-heading"><div><span class="eyebrow">حوزه‌های فعالیت</span><h2>راهکارهایی برای <em>حرکت رو به جلو</em></h2></div><a class="underlined-link" href="<?php echo esc_url( get_post_type_archive_link( 'hoordad_service' ) ); ?>">همه خدمات <span aria-hidden="true">←</span></a></div>
-				<div class="service-grid">
-					<?php
-					$services = new WP_Query( array( 'post_type' => 'hoordad_service', 'posts_per_page' => 3, 'post_status' => 'publish' ) );
-					if ( $services->have_posts() ) :
-						$i = 0;
-						while ( $services->have_posts() ) : $services->the_post(); $i++;
-					?>
-						<a class="service-card" href="<?php the_permalink(); ?>"><span class="card-number">۰<?php echo esc_html( $i ); ?></span><span class="card-arrow" aria-hidden="true">↗</span><h3><?php the_title(); ?></h3><p><?php echo esc_html( hoordad_excerpt( get_the_ID(), 20 ) ); ?></p><span class="card-more">مشاهده جزئیات <b>←</b></span></a>
-					<?php endwhile; wp_reset_postdata(); else : ?>
-						<div class="empty-state">خدمات مجموعه از بخش «خدمات» در پیشخوان وردپرس قابل افزودن هستند.</div>
-					<?php endif; ?>
-				</div>
+	<section class="hh-services" id="services">
+		<div class="container">
+			<div class="hh-section-head">
+				<div><span class="hh-overline">آنچه ارائه می‌کنیم</span><h2>خدمات هورداد</h2><p>راهکارهایی یکپارچه برای ارتقای دانش، مهارت و بهره‌وری سازمان</p></div>
+				<span class="hh-section-index">02 / SERVICES</span>
 			</div>
-		</section>
-
-		<section class="feature-band">
-			<div class="container feature-layout"><div><span class="eyebrow eyebrow-light">همراهی در مسیر تحول</span><h2>از شناخت مسئله<br>تا رسیدن به نتیجه</h2></div><p>هر سازمان مسیر و نیازهای منحصربه‌فرد خود را دارد. راهکار مؤثر از شنیدن، تحلیل و طراحی متناسب آغاز می‌شود.</p><a class="button button-light" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">شروع گفتگو <span aria-hidden="true">←</span></a></div>
-		</section>
-
-		<section class="courses-section section-space">
-			<div class="container">
-				<div class="section-heading"><div><span class="eyebrow">یادگیری و توانمندسازی</span><h2>دانش را به <em>مهارت تبدیل کنید</em></h2></div><a class="underlined-link" href="<?php echo esc_url( get_post_type_archive_link( 'hoordad_course' ) ); ?>">همه دوره‌ها <span aria-hidden="true">←</span></a></div>
-				<div class="course-grid">
-					<?php
-					$courses = new WP_Query( array( 'post_type' => 'hoordad_course', 'posts_per_page' => 3, 'post_status' => 'publish' ) );
-					if ( $courses->have_posts() ) :
-						while ( $courses->have_posts() ) : $courses->the_post();
-					?>
-						<article class="course-card"><a class="course-image" href="<?php the_permalink(); ?>"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'large' ); } else { echo '<span>HOORDAD</span>'; } ?></a><div class="course-content"><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( hoordad_excerpt( get_the_ID(), 18 ) ); ?></p><a class="card-more" href="<?php the_permalink(); ?>">اطلاعات بیشتر <b>←</b></a></div></article>
-					<?php endwhile; wp_reset_postdata(); else : ?>
-						<div class="empty-state">دوره‌های آموزشی از بخش «دوره‌های آموزشی» در پیشخوان قابل مدیریت هستند.</div>
-					<?php endif; ?>
-				</div>
+			<div class="hh-service-grid">
+				<a class="hh-service-card hh-service-featured" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">
+					<div class="hh-service-image"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1000&q=85" alt="تجهیزات و فرایندهای مهندسی صنعتی" loading="lazy"></div>
+					<div class="hh-service-body"><span class="hh-card-number">۰۱</span><h3>آموزش فنی و مهندسی</h3><p>هیدرولیک، پنوماتیک، پمپ و کمپرسور، گیربکس، چیلر صنعتی، برق، ابزار دقیق و PLC.</p><b>جزئیات و مشاوره <i>←</i></b></div>
+				</a>
+				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۲</span><span class="hh-service-icon">↗</span><h3>نگهداری و تعمیرات</h3><p>استقرار و بهبود سیستم‌های نگهداری و تعمیرات و مدیریت دارایی‌های فیزیکی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۳</span><span class="hh-service-icon">⌁</span><h3>اتوماسیون و مشاوره مهندسی</h3><p>مشاوره و اجرای پروژه‌های هیدرولیک، پنوماتیک، PLC و راهکارهای مهندسی صنعتی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۴</span><span class="hh-service-icon">◎</span><h3>آموزش‌های مدیریتی و سازمانی</h3><p>دوره‌های مدیریت، منابع انسانی، امور اداری، تشریفات و توسعه توانمندی‌های سازمانی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۵</span><span class="hh-service-icon">＋</span><h3>ایمنی، مالی و بازرگانی</h3><p>آموزش‌های ایمنی، بهداشت و آتش‌نشانی، مالی و حسابداری، بازرگانی و بازاریابی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۶</span><span class="hh-service-icon">⌂</span><h3>مطالعات و طرح‌های صنعتی</h3><p>تهیه طرح توجیهی و امکان‌سنجی پروژه‌های صنعتی و معدنی برای ارائه به بانک و دریافت تسهیلات.</p><b>جزئیات و مشاوره <i>←</i></b></a>
 			</div>
-		</section>
+		</div>
+	</section>
 
-		<section class="news-section section-space">
-			<div class="container">
-				<div class="section-heading"><div><span class="eyebrow">تازه‌های هورداد</span><h2>خبرها و <em>دیدگاه‌ها</em></h2></div><a class="underlined-link" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/blog/' ) ); ?>">آرشیو مطالب <span aria-hidden="true">←</span></a></div>
-				<div class="news-grid">
-					<?php
-					$news = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 3, 'post_status' => 'publish' ) );
-					if ( $news->have_posts() ) :
-						while ( $news->have_posts() ) : $news->the_post();
-					?>
-						<article class="news-card"><a class="news-thumb" href="<?php the_permalink(); ?>"><?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'large' ); } else { echo '<span>یادداشت هورداد</span>'; } ?></a><div class="news-meta"><?php echo esc_html( get_the_date() ); ?> <span>•</span> <?php the_category( '، ' ); ?></div><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><p><?php echo esc_html( hoordad_excerpt( get_the_ID(), 22 ) ); ?></p><a class="card-more" href="<?php the_permalink(); ?>">ادامه مطلب <b>←</b></a></article>
-					<?php endwhile; wp_reset_postdata(); else : ?>
-						<div class="empty-state">نوشته‌های منتشرشده سایت در این بخش نمایش داده می‌شوند.</div>
-					<?php endif; ?>
-				</div>
+	<section class="hh-training">
+		<div class="hh-training-photo"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85" alt="آموزش و کار عملی در محیط فنی" loading="lazy"></div>
+		<div class="hh-training-copy">
+			<span class="hh-overline hh-overline-light">آموزش اثربخش برای سازمان‌ها</span>
+			<h2>یادگیری وقتی ارزشمند است<br>که به مهارت تبدیل شود.</h2>
+			<p>دوره‌های هورداد با توجه به نیازهای شغلی و عملیاتی طراحی می‌شوند؛ با تمرکز بر انتقال تجربه، شناخت تجهیزات و توانایی به‌کارگیری آموخته‌ها در محیط کار.</p>
+			<ul><li>دوره‌های تخصصی و کاربردی</li><li>آموزش متناسب با نیاز هر سازمان</li><li>اساتید و کارشناسان باتجربه</li></ul>
+			<a class="hh-button hh-button-light" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">دریافت فهرست دوره‌ها <span>←</span></a>
+		</div>
+	</section>
+
+	<section class="hh-credentials">
+		<div class="container">
+			<div class="hh-section-head">
+				<div><span class="hh-overline">تجربه و اعتبار</span><h2>اعتماد، حاصل همکاری مستمر</h2><p>بخشی از سوابق و همکاری‌های آموزشی هورداد</p></div>
+				<span class="hh-section-index">03 / EXPERIENCE</span>
 			</div>
-		</section>
-	<?php endif; ?>
-<?php endwhile; ?>
+			<div class="hh-credential-grid">
+				<div class="hh-credential"><b>۱۶+</b><span>سال سابقه فعالیت آموزشی و تخصصی</span></div>
+				<div class="hh-credential"><strong>سازمان آموزش فنی‌وحرفه‌ای</strong><span>دارای پروانه بهره‌برداری آموزشکده</span></div>
+				<div class="hh-credential"><strong>المپیاد جهانی مکاترونیک</strong><span>انتخاب به‌عنوان پایلوت آموزش و آمادگی</span></div>
+				<div class="hh-credential"><strong>صنعت نفت و خودروسازی</strong><span>سوابق همکاری آموزشی با مرکز آموزش نفت محمودآباد و دریافت تقدیرنامه از سایپا</span></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="hh-contact" id="contact">
+		<div class="container hh-contact-inner">
+			<div><span class="hh-overline hh-overline-light">همکاری با هورداد</span><h2>برای نیاز آموزشی یا مسئله فنی سازمانتان، گفتگو را آغاز کنید.</h2><p>کارشناسان هورداد آماده‌اند تا درباره دوره‌ها، خدمات مهندسی و مشاوره صنعتی راهنمایی‌تان کنند.</p></div>
+			<div class="hh-contact-actions"><a class="hh-button hh-button-light" href="tel:02188531259">۰۲۱ ـ ۸۸۵۳۱۲۵۹ <span>←</span></a><a href="mailto:info@hoordad.net">INFO@HOORDAD.NET</a></div>
+		</div>
+	</section>
 </main>
 <?php get_footer(); ?>
