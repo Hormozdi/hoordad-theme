@@ -30,31 +30,6 @@ function hoordad_theme_setup() {
 add_action( 'after_setup_theme', 'hoordad_theme_setup', 20 );
 
 
-/**
- * Consistent fallback menus when no WordPress menu is assigned.
- * Keep the same CSS classes as registered menus so desktop and mobile
- * navigation remain styled and functional.
- */
-function hoordad_primary_menu_fallback() {
-	wp_page_menu( array(
-		'menu_class'  => 'primary-menu',
-		'container'   => false,
-		'echo'        => true,
-		'depth'       => 2,
-		'show_home'   => false,
-	) );
-}
-
-function hoordad_footer_menu_fallback() {
-	wp_page_menu( array(
-		'menu_class'  => 'footer-menu',
-		'container'   => false,
-		'echo'        => true,
-		'depth'       => 1,
-		'show_home'   => false,
-	) );
-}
-
 function hoordad_enqueue_assets() {
 	$css_path = HOORDAD_THEME_DIR . '/assets/css/theme.css';
 	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : HOORDAD_THEME_VERSION;
