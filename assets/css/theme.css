@@ -192,7 +192,7 @@ button[type=submit],input[type=submit]{border:0;background:var(--blue);color:#ff
 .hoordad-home .container{width:min(1160px,calc(100% - 40px))}
 .hh-hero{position:relative;min-height:690px;display:flex;align-items:center;isolation:isolate;background:#142b36;color:#fff;overflow:hidden}
 .hh-hero-image,.hh-hero-shade{position:absolute;inset:0;z-index:-2}
-.hh-hero-image{background:url('https://images.unsplash.com/photo-1748256223955-5d5eb7fe7893?auto=format&fit=crop&w=1920&q=72&fm=webp') center 43%/cover no-repeat;transform:scale(1.015)}
+.hh-hero-image{background:url('../images/96c97d173169e495.webp') center 43%/cover no-repeat;transform:scale(1.015)}
 .hh-hero-shade{z-index:-1;background:linear-gradient(270deg,rgba(10,30,40,.94) 0%,rgba(10,30,40,.84) 42%,rgba(10,30,40,.28) 100%),linear-gradient(0deg,rgba(9,24,32,.42),transparent 55%)}
 .hh-hero-inner{position:relative;min-height:690px;display:flex;align-items:center;padding-block:90px}
 .hh-hero-copy{max-width:680px}
