@@ -41,6 +41,19 @@ function hoordad_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'hoordad_enqueue_assets', 30 );
 
+/**
+ * Register the bundled Hoordad homepage widget when Elementor is active.
+ */
+function hoordad_register_elementor_homepage_widget( $widgets_manager ) {
+	if ( ! class_exists( '\\Elementor\\Widget_Base' ) ) {
+		return;
+	}
+	require_once HOORDAD_THEME_DIR . '/inc/class-hoordad-elementor-homepage-widget.php';
+	$widgets_manager->register( new \\Hoordad_Elementor_Homepage_Widget() );
+}
+add_action( 'elementor/widgets/register', 'hoordad_register_elementor_homepage_widget' );
+
+
 /** Register editable content collections used by the homepage. */
 function hoordad_register_content_types() {
 	$types = array(
