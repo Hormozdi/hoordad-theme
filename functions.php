@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'HOORDAD_THEME_VERSION', '2.0.0' );
+define( 'HOORDAD_THEME_VERSION', '4.0.2' );
 define( 'HOORDAD_THEME_DIR', get_stylesheet_directory() );
 define( 'HOORDAD_THEME_URI', get_stylesheet_directory_uri() );
 
