@@ -15,7 +15,7 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 		</div>
 		<div class="footer-links">
 			<h2>دسترسی سریع</h2>
-			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-menu', 'fallback_cb' => 'wp_page_menu' ) ); ?>
+			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-menu', 'fallback_cb' => 'hoordad_footer_menu_fallback' ) ); ?>
 		</div>
 		<div class="footer-contact">
 			<h2>ارتباط با هورداد</h2>
