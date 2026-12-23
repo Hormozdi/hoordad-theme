@@ -34,7 +34,7 @@ get_header();
 				<p>ما باور داریم توسعه پایدار صنعت از ترکیب دانش به‌روز، مهارت عملی و تصمیم‌گیری مهندسی آغاز می‌شود. هورداد با تکیه بر تجربه آموزشی و تخصص فنی، خدمات خود را متناسب با نیاز واقعی سازمان‌ها طراحی و اجرا می‌کند.</p>
 				<div class="hh-inline-facts"><span><b>۱۶ سال</b> سابقه فعالیت</span><span><b>سازمانی</b> و صنعتی</span><span><b>کاربردی</b> و مسئله‌محور</span></div>
 			</div>
-			<div class="hh-intro-photo"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=85" alt="کارشناس فنی در محیط صنعتی" loading="lazy"><span>تخصصی برای نیازهای واقعی صنعت</span></div>
+			<div class="hh-intro-photo"><img src="https://images.unsplash.com/photo-1748256223955-5d5eb7fe7893?auto=format&fit=crop&w=1100&q=85" alt="کارشناس فنی در محیط صنعتی" loading="lazy"><span>تخصصی برای نیازهای واقعی صنعت</span></div>
 		</div>
 	</section>
 
@@ -45,15 +45,15 @@ get_header();
 				<span class="hh-section-index">02 / SERVICES</span>
 			</div>
 			<div class="hh-service-grid">
-				<a class="hh-service-card hh-service-featured" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">
+				<a class="hh-service-card hh-service-featured" href="<?php echo esc_url( '#contact' ); ?>">
 					<div class="hh-service-image"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1000&q=85" alt="تجهیزات و فرایندهای مهندسی صنعتی" loading="lazy"></div>
 					<div class="hh-service-body"><span class="hh-card-number">۰۱</span><h3>آموزش فنی و مهندسی</h3><p>هیدرولیک، پنوماتیک، پمپ و کمپرسور، گیربکس، چیلر صنعتی، برق، ابزار دقیق و PLC.</p><b>جزئیات و مشاوره <i>←</i></b></div>
 				</a>
-				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۲</span><span class="hh-service-icon">↗</span><h3>نگهداری و تعمیرات</h3><p>استقرار و بهبود سیستم‌های نگهداری و تعمیرات و مدیریت دارایی‌های فیزیکی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
-				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۳</span><span class="hh-service-icon">⌁</span><h3>اتوماسیون و مشاوره مهندسی</h3><p>مشاوره و اجرای پروژه‌های هیدرولیک، پنوماتیک، PLC و راهکارهای مهندسی صنعتی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
-				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۴</span><span class="hh-service-icon">◎</span><h3>آموزش‌های مدیریتی و سازمانی</h3><p>دوره‌های مدیریت، منابع انسانی، امور اداری، تشریفات و توسعه توانمندی‌های سازمانی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
-				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۵</span><span class="hh-service-icon">＋</span><h3>ایمنی، مالی و بازرگانی</h3><p>آموزش‌های ایمنی، بهداشت و آتش‌نشانی، مالی و حسابداری، بازرگانی و بازاریابی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
-				<a class="hh-service-card" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><span class="hh-card-number">۰۶</span><span class="hh-service-icon">⌂</span><h3>مطالعات و طرح‌های صنعتی</h3><p>تهیه طرح توجیهی و امکان‌سنجی پروژه‌های صنعتی و معدنی برای ارائه به بانک و دریافت تسهیلات.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( '#contact' ); ?>"><span class="hh-card-number">۰۲</span><span class="hh-service-icon">↗</span><h3>نگهداری و تعمیرات</h3><p>استقرار و بهبود سیستم‌های نگهداری و تعمیرات و مدیریت دارایی‌های فیزیکی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( '#contact' ); ?>"><span class="hh-card-number">۰۳</span><span class="hh-service-icon">⌁</span><h3>اتوماسیون و مشاوره مهندسی</h3><p>مشاوره و اجرای پروژه‌های هیدرولیک، پنوماتیک، PLC و راهکارهای مهندسی صنعتی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( '#contact' ); ?>"><span class="hh-card-number">۰۴</span><span class="hh-service-icon">◎</span><h3>آموزش‌های مدیریتی و سازمانی</h3><p>دوره‌های مدیریت، منابع انسانی، امور اداری، تشریفات و توسعه توانمندی‌های سازمانی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( '#contact' ); ?>"><span class="hh-card-number">۰۵</span><span class="hh-service-icon">＋</span><h3>ایمنی، مالی و بازرگانی</h3><p>آموزش‌های ایمنی، بهداشت و آتش‌نشانی، مالی و حسابداری، بازرگانی و بازاریابی.</p><b>جزئیات و مشاوره <i>←</i></b></a>
+				<a class="hh-service-card" href="<?php echo esc_url( '#contact' ); ?>"><span class="hh-card-number">۰۶</span><span class="hh-service-icon">⌂</span><h3>مطالعات و طرح‌های صنعتی</h3><p>تهیه طرح توجیهی و امکان‌سنجی پروژه‌های صنعتی و معدنی برای ارائه به بانک و دریافت تسهیلات.</p><b>جزئیات و مشاوره <i>←</i></b></a>
 			</div>
 		</div>
 	</section>
@@ -65,7 +65,7 @@ get_header();
 			<h2>یادگیری وقتی ارزشمند است<br>که به مهارت تبدیل شود.</h2>
 			<p>دوره‌های هورداد با توجه به نیازهای شغلی و عملیاتی طراحی می‌شوند؛ با تمرکز بر انتقال تجربه، شناخت تجهیزات و توانایی به‌کارگیری آموخته‌ها در محیط کار.</p>
 			<ul><li>دوره‌های تخصصی و کاربردی</li><li>آموزش متناسب با نیاز هر سازمان</li><li>اساتید و کارشناسان باتجربه</li></ul>
-			<a class="hh-button hh-button-light" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">دریافت فهرست دوره‌ها <span>←</span></a>
+			<a class="hh-button hh-button-light" href="<?php echo esc_url( '#contact' ); ?>">دریافت فهرست دوره‌ها <span>←</span></a>
 		</div>
 	</section>
 
