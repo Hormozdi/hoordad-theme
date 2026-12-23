@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/tailwind.css -o ./assets/css/theme.css --minify",
-    "watch": "tailwindcss -i ./src/tailwind.css -o ./assets/css/theme.css --watch"
+    "build": "tailwindcss -i ./src/tailwind.css -o ./assets/css/tailwind-utilities.css --minify",
+    "watch": "tailwindcss -i ./src/tailwind.css -o ./assets/css/tailwind-utilities.css --watch"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
