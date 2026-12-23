@@ -49,7 +49,7 @@ function hoordad_register_elementor_homepage_widget( $widgets_manager ) {
 		return;
 	}
 	require_once HOORDAD_THEME_DIR . '/inc/class-hoordad-elementor-homepage-widget.php';
-	$widgets_manager->register( new \\Hoordad_Elementor_Homepage_Widget() );
+	$widgets_manager->register( new \Hoordad_Elementor_Homepage_Widget() );
 }
 add_action( 'elementor/widgets/register', 'hoordad_register_elementor_homepage_widget' );
 
