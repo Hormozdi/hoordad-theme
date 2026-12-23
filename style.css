@@ -1,0 +1,14 @@
+/*
+Theme Name: Hoordad
+Theme URI: https://hoordad.net
+Description: Lightweight RTL child theme for Hello Elementor.
+Author: Hoomaan Hormozdi
+Author URI: https://hoordad.net
+Template: hello-elementor
+Version: 1.0.0
+Text Domain: hoordad
+Requires at least: 6.0
+Requires PHP: 7.4
+*/
+
+/* The production stylesheet is loaded from assets/css/theme.css. */
