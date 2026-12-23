@@ -27,7 +27,7 @@ jobs:
           image_dir = Path("assets/images")
           image_dir.mkdir(parents=True, exist_ok=True)
 
-          url_pattern = re.compile(r"https://images\\.unsplash\\.com/[^\\s\\\"'\\)]+")
+          url_pattern = re.compile(r"https://images\.unsplash\.com/[^\s\"')]+")
           urls = set()
           for path in files:
               text = path.read_text(encoding="utf-8")
