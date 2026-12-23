@@ -13,10 +13,12 @@ if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_
 			<a class="footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
 			<p><?php echo esc_html( get_bloginfo( 'description' ) ); ?></p>
 		</div>
+		<?php if ( has_nav_menu( 'footer' ) ) : ?>
 		<div class="footer-links">
 			<h2>دسترسی سریع</h2>
-			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-menu', 'fallback_cb' => 'hoordad_footer_menu_fallback' ) ); ?>
+			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'footer-menu', 'fallback_cb' => false ) ); ?>
 		</div>
+		<?php endif; ?>
 		<div class="footer-contact">
 			<h2>ارتباط با هورداد</h2>
 			<p>برای آشنایی بیشتر با خدمات و همکاری، با ما در ارتباط باشید.</p>
