@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header.
+ * Site header with Elementor Theme Builder support.
  *
  * @package Hoordad
  */
@@ -15,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+<?php
+if ( ! function_exists( 'elementor_theme_do_location' ) || ! elementor_theme_do_location( 'header' ) ) :
+?>
 <header class="site-header">
 	<div class="container header-inner">
 		<div class="site-branding">
@@ -31,16 +34,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 			<span></span><span></span><span></span><b class="screen-reader-text">باز کردن منو</b>
 		</button>
 		<nav id="primary-navigation" class="primary-navigation" aria-label="منوی اصلی">
-			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'primary',
-				'container'      => false,
-				'menu_class'     => 'primary-menu',
-				'fallback_cb'    => false,
-				'depth'          => 2,
-			) );
-			?>
+			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'primary-menu', 'fallback_cb' => false, 'depth' => 2 ) ); ?>
 			<a class="header-cta" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">درخواست مشاوره <span aria-hidden="true">←</span></a>
 		</nav>
 	</div>
 </header>
+<?php endif; ?>
