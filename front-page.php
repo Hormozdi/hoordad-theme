@@ -21,8 +21,8 @@ while ( have_posts() ) :
 			<div class="container hero-layout">
 				<div class="hero-copy">
 					<span class="eyebrow"><i></i> همراه مسیر رشد و توسعه</span>
-					<h1><?php echo esc_html( get_theme_mod( 'hoordad_hero_title', 'دانش، تجربه و راهکار برای آینده‌ای اثربخش‌تر' ) ); ?></h1>
-					<p><?php echo esc_html( get_theme_mod( 'hoordad_hero_text', 'با تکیه بر تخصص و نگاهی مسئله‌محور، مسیر بهبود و توسعه کسب‌وکارها را هموار می‌کنیم.' ) ); ?></p>
+					<h1><?php echo esc_html( get_theme_mod( 'hoordad_hero_title', 'آموزش و راهکارهای تخصصی برای صنعت' ) ); ?></h1>
+					<p><?php echo esc_html( get_theme_mod( 'hoordad_hero_text', 'از اتوماسیون صنعتی تا نگهداری و تعمیرات؛ دانش و تجربه را به راهکارهای کاربردی برای رشد و بهره‌وری تبدیل می‌کنیم.' ) ); ?></p>
 					<div class="hero-actions">
 						<a class="button button-primary" href="<?php echo esc_url( get_theme_mod( 'hoordad_hero_link', home_url( '/services/' ) ) ); ?>">آشنایی با خدمات <span aria-hidden="true">←</span></a>
 						<a class="text-link" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">درباره هورداد</a>
@@ -39,8 +39,8 @@ while ( have_posts() ) :
 
 		<section class="intro-section section-space">
 			<div class="container intro-grid">
-				<div><span class="eyebrow">درباره مجموعه</span><h2>توسعه، اتفاقی نیست؛<br><em>نتیجه انتخاب‌های درست است.</em></h2></div>
-				<div class="intro-copy"><p><?php echo esc_html( get_theme_mod( 'hoordad_intro_text', 'هورداد با تمرکز بر شناخت دقیق نیازها، ارائه راهکارهای کاربردی و همراهی در مسیر اجرا، به سازمان‌ها کمک می‌کند ظرفیت‌های خود را به نتایج ملموس تبدیل کنند.' ) ); ?></p><a class="underlined-link" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">بیشتر درباره ما <span aria-hidden="true">←</span></a></div>
+				<div><span class="eyebrow">درباره مجموعه</span><h2>دانش فنی برای<br><em>عملکردی مطمئن‌تر.</em></h2></div>
+				<div class="intro-copy"><p><?php echo esc_html( get_theme_mod( 'hoordad_intro_text', 'هورداد با تمرکز بر آموزش‌های تخصصی صنعتی، اتوماسیون، هیدرولیک، پنوماتیک و مدیریت نگهداری و تعمیرات، به توسعه مهارت نیروی انسانی و بهبود عملکرد سازمان‌ها کمک می‌کند.' ) ); ?></p><a class="underlined-link" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">بیشتر درباره ما <span aria-hidden="true">←</span></a></div>
 			</div>
 		</section>
 
