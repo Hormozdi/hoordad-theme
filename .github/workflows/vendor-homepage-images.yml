@@ -1,0 +1,79 @@
+name: Vendor homepage images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download homepage images and rewrite references
+        run: |
+          python3 <<'PY'
+          import hashlib
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          files = [Path("front-page.php"), Path("assets/css/theme.css")]
+          image_dir = Path("assets/images")
+          image_dir.mkdir(parents=True, exist_ok=True)
+
+          url_pattern = re.compile(r"https://images\\.unsplash\\.com/[^\\s\\\"'\\)]+")
+          urls = set()
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              urls.update(url_pattern.findall(text))
+
+          if not urls:
+              raise SystemExit("No Unsplash image URLs found; nothing was changed.")
+
+          replacements = {}
+          for url in sorted(urls):
+              name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16] + ".webp"
+              destination = image_dir / name
+              request = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "Mozilla/5.0 (compatible; HoordadThemeImageVendor/1.0)"}
+              )
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  data = response.read()
+                  content_type = response.headers.get("Content-Type", "")
+              if not data or (content_type and "image/" not in content_type):
+                  raise RuntimeError(f"Unexpected response for {url}: {content_type}")
+              destination.write_bytes(data)
+              replacements[url] = name
+              print(f"Downloaded {name}: {len(data)} bytes")
+
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              for url, name in replacements.items():
+                  if path.suffix == ".php":
+                      replacement = "<?php echo esc_url( get_theme_file_uri( 'assets/images/" + name + "' ) ); ?>"
+                      text = text.replace('src="' + url + '"', 'src="' + replacement + '"')
+                  else:
+                      text = text.replace(url, "../images/" + name)
+              path.write_text(text, encoding="utf-8")
+
+          print(f"Vendored {len(replacements)} images.")
+          PY
+
+      - name: Commit local images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add front-page.php assets/css/theme.css assets/images
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Vendor homepage images into theme"
+            git push origin HEAD:main
+          fi
