@@ -1,0 +1,45 @@
+name: Release Hoordad theme
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - style.css
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create matching tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(sed -n 's/^Version: *//p' style.css | head -n 1 | tr -d '\r')"
+          if [ -z "$VERSION" ]; then
+            echo "Could not read Version from style.css"
+            exit 1
+          fi
+
+          git fetch --tags
+
+          if ! git rev-parse "refs/tags/$VERSION" >/dev/null 2>&1; then
+            git tag "$VERSION" "$GITHUB_SHA"
+            git push origin "refs/tags/$VERSION"
+          fi
+
+          if ! gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release create "$VERSION" \
+              --verify-tag \
+              --title "Hoordad Theme $VERSION" \
+              --notes "Hoordad WordPress theme release $VERSION."
+          fi
