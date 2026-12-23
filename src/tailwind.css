@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme components are authored in assets/css/theme.css for zero-runtime
+ * delivery. Add Tailwind utilities here when extending the theme, then run
+ * npm run build and merge the generated utilities into the production bundle.
+ */
